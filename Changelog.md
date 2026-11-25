@@ -1,28 +1,25 @@
 # Changelog
 
+## 1.1.1 — 2026-11-25
+
+- Repository and documentation are English; `strings.json` is now the English
+  source, German stays in `translations/de.json`.
+
 ## 1.1.0 — 2026-11-25
 
-- **Erneut authentifizieren**: Lehnt die Brücke den Token ab (HTTP 401), meldet
-  Home Assistant das und fragt den neuen Token ab, ohne den Eintrag zu löschen.
-- **Neu konfigurieren**: Host, Port und Token lassen sich nachträglich ändern,
-  Entitäten bleiben erhalten.
-- **Diagnosedaten** zum Download, Token geschwärzt.
-- Klarere Fehlermeldungen im Protokoll.
+- **Reauthenticate**: a rejected bridge token (HTTP 401) surfaces in Home
+  Assistant and asks for a new token instead of leaving the entry broken.
+- **Reconfigure**: host, port, and token can be changed in place; entities keep
+  their IDs.
+- **Diagnostics** download with the token redacted.
+- Clearer coordinator error messages.
 
 ## 1.0.1 — 2026-11-25
 
-- Repository bereinigt: keine lokalen Pfade, IP-Adressen oder Schlüssel mehr in
-  Dateien und Dokumentation.
-- `host` ist jetzt ein Pflichtfeld ohne Vorgabe; die Adresse wird bei der
-  Einrichtung eingetragen statt im Code hinterlegt.
-- Erste vollständige Dokumentation im Wiki.
+- Sanitized repository: no local paths, IP addresses, or keys.
+- `host` is required and has no baked-in default.
 
 ## 1.0.0 — 2026-11-25
 
-- Erste Veröffentlichung.
-- Config-Flow mit Host, Port und Brücken-Token; Options-Flow für das
-  Abfrageintervall.
-- Sensoren: Status, offene Freigaben, letzte Antwort (deaktiviert).
-- Verbunden-Sensor über den Coordinator.
-- Deutsche und englische Übersetzungen.
-- Keine externen Abhängigkeiten, reines Local Polling.
+- First release: status, open approvals, last answer, connectivity, config flow,
+  polling interval option, German and English translations.

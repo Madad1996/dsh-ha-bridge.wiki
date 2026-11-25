@@ -1,0 +1,51 @@
+# Entities
+
+All entities belong to the device **DeepSeek Harness**. Entity IDs derive from
+the device name plus the entity name; renaming the device changes the IDs and
+therefore automations.
+
+## sensor.deepseek_harness_status
+
+State: `bereit`, `arbeitet`, `wartet auf Freigabe`, or any value DSH reports.
+
+| Attribute | Content |
+|---|---|
+| `letzte_antwort` | last answer, truncated to 220 characters |
+| `sitzung` | short id of the active DSH session |
+| `offene_freigaben` | number of open approval requests |
+| `aktualisiert` | timestamp of the last status change in DSH (UTC) |
+| `zuhause` | presence result as seen by DSH |
+| `sprachfreigabe` | whether DSH asks for approvals by voice |
+| `ansage_entity` | satellite DSH uses for announcements and questions |
+
+Icons: `mdi:robot-happy-outline` (ready), `mdi:robot` (working),
+`mdi:hand-back-right-outline` (waiting for approval).
+
+## sensor.deepseek_harness_offene_freigaben
+
+Numeric sensor (`measurement`) with the count of open approval requests. Good for
+an automation that fires when it is above zero.
+
+## sensor.deepseek_harness_letzte_antwort
+
+The answer text as its own sensor. Disabled by default because it can contain
+sensitive content. Enable it under Settings → Devices & Services → Entities.
+
+The state is limited to 250 characters (HA limit); the full text is in the `text`
+attribute.
+
+## binary_sensor.deepseek_harness_verbunden
+
+`on` while the last poll succeeded, otherwise `off` / `unavailable`. Device class
+`connectivity`.
+
+## update.deepseek_harness_update
+
+Provided by HACS, not by this integration. Shows installed and latest version and
+triggers updates.
+
+## Translations
+
+German is the primary language of the translations; with an English Home
+Assistant the entities are named *Status*, *Open approvals*, *Last answer*, and
+*Connected*.

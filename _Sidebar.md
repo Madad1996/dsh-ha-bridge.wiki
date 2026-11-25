@@ -1,12 +1,12 @@
-**DeepSeek Harness für Home Assistant**
+**DeepSeek Harness for Home Assistant**
 
-- [Startseite](Home)
+- [Home](Home)
 - [Installation](Installation)
-- [Konfiguration](Konfiguration)
-- [Funktionsweise](Funktionsweise)
-- [Entitäten](Entitaeten)
-- [Beispiele](Beispiele)
-- [Sprachfreigaben](Sprachfreigaben)
-- [Fehlersuche](Fehlersuche)
-- [Entwicklung](Entwicklung)
+- [Configuration](Configuration)
+- [How it works](How-it-works)
+- [Entities](Entities)
+- [Examples](Examples)
+- [Voice approvals](Voice-approvals)
+- [Troubleshooting](Troubleshooting)
+- [Development](Development)
 - [Changelog](Changelog)

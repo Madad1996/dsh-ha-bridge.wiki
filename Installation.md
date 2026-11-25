@@ -1,53 +1,39 @@
 # Installation
 
-## Über HACS
+## With HACS
 
-1. HACS öffnen → **Integrationen**.
-2. Oben rechts ⋮ → **Benutzerdefinierte Repositories**.
-3. URL `https://github.com/Madad1996/dsh-ha-bridge` eintragen, Kategorie
-   **Integration**, **Hinzufügen**.
-4. Das Repository erscheint in der Liste → öffnen → **Herunterladen**.
-5. Home Assistant neu starten.
+1. HACS → **Integrations** → ⋮ → **Custom repositories**.
+2. Add `https://github.com/Madad1996/dsh-ha-bridge`, category **Integration**.
+3. Open it in HACS and **Download**.
+4. Restart Home Assistant.
+5. Settings → Devices & Services → **Add integration** → *DeepSeek Harness*.
 
-HACS zeigt Updates künftig über die Entität `update.deepseek_harness_update` an
-und installiert sie auf Wunsch.
+HACS only installs GitHub **releases**; a tag without a release is invisible.
 
-> HACS braucht ein GitHub-Release zum Tag. Ohne Release findet HACS keine Version.
-
-## Manuell
+## Manual
 
 ```bash
 scp -r custom_components/dsh_bridge <HA-HOST>:/config/custom_components/
 ```
 
-Danach Home Assistant neu starten. Der Ordner muss exakt
-`/config/custom_components/dsh_bridge` heißen.
+The folder must be exactly `/config/custom_components/dsh_bridge`. Restart Home
+Assistant afterwards.
 
-## Einrichten
+## Setup fields
 
-Einstellungen → Geräte & Dienste → **Integration hinzufügen** → *DeepSeek Harness*.
-
-| Feld | Bedeutung | Beispiel |
+| Field | Meaning | Example |
 |---|---|---|
-| Host oder IP | Rechner, auf dem DSH läuft | `dsh.local` oder `192.0.2.10` |
-| Port | Port der DSH-Weboberfläche | `3080` |
-| Brücken-Token | Wert `bridgeToken` aus der DSH-Konfiguration | langer Hex-String |
+| Host or IP | machine running DSH | `dsh.local` or `192.0.2.10` |
+| Port | DSH web port | `3080` |
+| Bridge token | `bridgeToken` from the DSH configuration | long hex string |
 
-Beim Absenden prüft die Integration den Status-Endpunkt. Schlägt das fehl, wird
-die Einrichtung mit einer verständlichen Meldung abgebrochen und nichts
-gespeichert.
+The form validates the status endpoint before saving. On failure nothing is
+stored and the reason is shown.
 
-## Nach der Installation
+## Removal
 
-- Ein Gerät **DeepSeek Harness** mit Modell, Software-Version der Brücke und Link.
-- Vier Entitäten, siehe [Entitäten](Entitaeten).
-- Abfrageintervall standardmäßig 30 Sekunden, änderbar über *Konfigurieren*,
-  siehe [Konfiguration](Konfiguration).
+1. Settings → Devices & Services → **DeepSeek Harness** → Delete.
+2. HACS → Integrations → *DeepSeek Harness* → **Remove**.
+3. Restart Home Assistant.
 
-## Deinstallation
-
-1. Einstellungen → Geräte & Dienste → **DeepSeek Harness** → Löschen.
-2. HACS → Integrationen → *DeepSeek Harness* → **Entfernen**.
-3. Home Assistant neu starten.
-
-Die Integration legt außer ihrem Config-Eintrag nichts in Home Assistant an.
+The integration adds nothing besides its config entry.
