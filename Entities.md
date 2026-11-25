@@ -49,3 +49,12 @@ triggers updates.
 German is the primary language of the translations; with an English Home
 Assistant the entities are named *Status*, *Open approvals*, *Last answer*, and
 *Connected*.
+
+## Additional entities
+
+| Entity | Type | Meaning |
+|---|---|---|
+| `sensor.deepseek_harness_last_activity` | timestamp | when DSH last changed its status |
+| `sensor.deepseek_harness_response_time` | ms | round-trip time of the last poll |
+| `binary_sensor.deepseek_harness_waiting_for_approval` | binary | true while an approval is pending |
+| `binary_sensor.deepseek_harness_status_stale` | binary (problem) | bridge answers, but DSH has not updated its status for 10 minutes |
