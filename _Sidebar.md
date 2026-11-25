@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Installation](Installation)
+- [DSH bridge setup](DSH-bridge)
 - [Configuration](Configuration)
 - [How it works](How-it-works)
 - [Entities](Entities)

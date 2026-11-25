@@ -8,6 +8,11 @@ It is a **status-only** integration. It does not control DSH, provides no
 conversation agent, and does not change existing pipelines, agents, or
 automations.
 
+## Two parts
+
+1. **The integration** in Home Assistant (`custom_components/dsh_bridge`).
+2. **The bridge plugin** on the DSH host (`dsh-plugin/`), which serves the status endpoint. Set it up first: [DSH bridge setup](DSH-bridge).
+
 ## Requirements
 
 - Home Assistant 2025.1 or newer
