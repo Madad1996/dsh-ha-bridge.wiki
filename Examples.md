@@ -34,7 +34,7 @@ action:
     data:
       title: DeepSeek Harness
       message: >-
-        DSH needs a decision: {{ state_attr('sensor.deepseek_harness_status', 'letzte_antwort') }}
+        DSH needs a decision: {{ state_attr('sensor.deepseek_harness_status', 'last_answer') }}
 mode: single
 ```
 

@@ -10,13 +10,13 @@ State: `bereit`, `arbeitet`, `wartet auf Freigabe`, or any value DSH reports.
 
 | Attribute | Content |
 |---|---|
-| `letzte_antwort` | last answer, truncated to 220 characters |
-| `sitzung` | short id of the active DSH session |
-| `offene_freigaben` | number of open approval requests |
-| `aktualisiert` | timestamp of the last status change in DSH (UTC) |
-| `zuhause` | presence result as seen by DSH |
-| `sprachfreigabe` | whether DSH asks for approvals by voice |
-| `ansage_entity` | satellite DSH uses for announcements and questions |
+| `last_answer` | last answer, truncated to 220 characters |
+| `session` | short id of the active DSH session (last 8 characters) |
+| `open_approvals` | number of open approval requests |
+| `updated_at` | timestamp of the last status change in DSH (UTC) |
+| `home` | presence result as seen by DSH |
+| `voice_approval` | whether DSH asks for approvals by voice |
+| `announce_entity` | satellite DSH uses for announcements and questions |
 
 Icons: `mdi:robot-happy-outline` (ready), `mdi:robot` (working),
 `mdi:hand-back-right-outline` (waiting for approval).
