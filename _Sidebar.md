@@ -9,4 +9,5 @@
 - [Voice approvals](Voice-approvals)
 - [Troubleshooting](Troubleshooting)
 - [Development](Development)
+- [Maintenance window](Maintenance)
 - [Changelog](Changelog)
